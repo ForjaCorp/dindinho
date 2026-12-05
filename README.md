@@ -1,12 +1,15 @@
 # 💸 Dindinho
 
+[![CI](https://github.com/ForjaCorp/dindinho/actions/workflows/ci.yml/badge.svg)](https://github.com/ForjaCorp/dindinho/actions/workflows/ci.yml)
 [![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
 [![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Docker](https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
 [![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
 
-O Dindinho é um PWA (Progressive Web App) focado em organização financeira pessoal e familiar. O objetivo é ser um facilitador minimalista, eficiente e colaborativo, permitindo o gerenciamento de carteiras, cartões de crédito e despesas compartilhadas com foco na experiência mobile.
+O Dindinho é um PWA de organização financeira pessoal e familiar. Minimalista e pensado para o celular, ele junta carteiras, cartões de crédito e despesas compartilhadas, com convites e permissões para quem divide as contas.
+
+É um monorepo da [Forja Corp](https://github.com/ForjaCorp) em desenvolvimento ativo, com documentação como código, testes unitários, de integração e E2E.
 
 ## 🚀 Stack Tecnológica
 
@@ -150,9 +153,9 @@ npm run cleanup:refresh-tokens # Limpa tokens expirados
 
 ## 📅 Status do Projeto
 
-O desenvolvimento do Dindinho é guiado por um planejamento estratégico focado no MVP. Atualmente, a infraestrutura básica e o portal de documentação estão concluídos, e o foco está na implementação das funcionalidades centrais de negócio.
+O projeto está em fase de MVP. Já estão concluídos a refatoração de roles e permissões, o sistema de convites, o filtro por conta e período, a sincronização de filtros com a URL, o portal de documentação e o plano de testes E2E. Metas de economia, perfil do usuário e notificações estão em planejamento.
 
-Para ver o status detalhado das funcionalidades e os próximos passos, consulte o [Roadmap de Evolução](docs/90-backlog/planning/evolucao-roadmap.md).
+O status detalhado de cada item está no [Roadmap de Evolução](docs/90-planejamento/roadmap-evolucao.md). O histórico de versões está em [CHANGELOG_PTBR.md](CHANGELOG_PTBR.md).
 
 ## 🚀 Iniciando o Projeto
 
@@ -216,10 +219,12 @@ Se preferir executar manualmente:
 - Frontend: [http://localhost:4200](http://localhost:4200)
 - Backend: [http://localhost:3333](http://localhost:3333)
 
-**Credenciais padrão de desenvolvimento:**
+**Usuário de desenvolvimento** (criado pelo seed, apenas para uso local):
 
 - Email: `dev@dindinho.com`
 - Senha: `Password123!`
+
+É possível trocá-los com `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD`. Em produção, defina sempre valores próprios.
 
 ## 📦 Deploy e Infraestrutura
 
@@ -233,13 +238,14 @@ Referência de orquestração: `docker-compose.coolify.yml` demonstra a configur
 
 ## 📚 Documentação e Planejamento
 
-A documentação completa do projeto, incluindo guias de usuário, referências técnicas de API e o roadmap detalhado, está disponível no nosso **Portal de Documentação Interno**:
-
-- **Acesse**: [http://localhost:4200/docs](http://localhost:4200/docs) (em desenvolvimento)
+A documentação segue o modelo docs-as-code e vive em [`docs/`](docs/). Com o projeto rodando, o portal de documentação fica em `/docs` do frontend (`http://localhost:4200/docs`).
 
 ### Links Rápidos
 
-- [Roadmap de Evolução](docs/90-backlog/planning/evolucao-roadmap.md)
+- [Roadmap de Evolução](docs/90-planejamento/roadmap-evolucao.md)
+- [Decisões de arquitetura (ADRs)](docs/20-arquitetura/adr/)
+- [Estratégia de testes](docs/20-arquitetura/estrategia-testes.md)
+- [Operações e deploy](docs/50-operacoes/deploy.md)
 - [Padrões de Código](CODING_STANDARDS.md)
 - [Referência de API](docs/30-api/openapi.json)
 
@@ -247,8 +253,12 @@ A documentação completa do projeto, incluindo guias de usuário, referências 
 
 ## 🤝 Contribuição
 
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues e enviar pull requests.
+Contribuições são bem-vindas. Abra uma issue ou um pull request, seguindo os [padrões de código](CODING_STANDARDS.md). O pipeline de CI roda lint, typecheck, build, testes e E2E.
+
+## 📄 Licença
+
+Ainda não definida. Sem uma licença, o código fica visível, mas todos os direitos continuam reservados à Forja Corp.
 
 ---
 
-Desenvolvido com ❤️ por Forja Corp
+Desenvolvido com ❤️ por [Forja Corp](https://github.com/ForjaCorp)
