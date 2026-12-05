@@ -24,7 +24,7 @@ env:
 jobs:
   setup:
     name: Setup & Build Shared
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -65,7 +65,7 @@ jobs:
 
   quality:
     name: ${{ matrix.task }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: setup
     timeout-minutes: 20
     services:
@@ -125,7 +125,7 @@ jobs:
 
   e2e:
     name: E2E Tests (Shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: setup
     timeout-minutes: 30
     strategy:
@@ -189,7 +189,7 @@ jobs:
 
   quality-gate:
     name: Quality
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [quality, e2e]
     if: always()
     steps:
